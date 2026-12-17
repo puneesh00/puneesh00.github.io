@@ -100,7 +100,7 @@ figcaption {
 nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 1.1em;
+  gap: 6px .85em;
   margin: 20px 0 0;
   font-size: 14px;
 }
