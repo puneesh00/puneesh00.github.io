@@ -1,0 +1,135 @@
+body {
+  margin: 0;
+  background: white;
+  color: #242629;
+  font: 17px/1.56 "Helvetica Neue", Arial, sans-serif;
+}
+
+main {
+  max-width: 920px;
+  margin: clamp(32px, 6vw, 84px) auto;
+  padding: 0 5%;
+}
+
+a {
+  color: #165e94;
+  text-decoration: none;
+}
+
+a:hover, a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+h1, h2 {
+  color: #161819;
+  font: normal 2.65rem/1.15 Georgia, serif;
+  margin: 0;
+}
+
+h2 {
+  font-size: 1.85rem;
+}
+
+.profile {
+  display: grid;
+  grid-template-columns: 27% 1fr;
+  gap: 5%;
+  align-items: start;
+}
+
+.portrait {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: white;
+  cursor: pointer;
+}
+
+.portrait img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portrait img:first-child {
+  object-position: 54% 64%;
+  transform: scale(1.35);
+  transform-origin: 54% 75%;
+}
+
+.show-books img:last-child {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portrait img:last-child { transition: opacity .7s ease; }
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25em;
+  margin: 12px 0 24px;
+}
+
+p {
+  margin: 14px 0 0;
+}
+
+section {
+  margin-top: 2.8rem;
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 12px;
+}
+
+.section-heading a, .papers {
+  font-size: 1rem;
+}
+
+.papers {
+  padding: 0;
+  list-style: none;
+}
+
+.papers li {
+  margin: 22px 0;
+}
+
+.papers a {
+  display: block;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.papers em, small {
+  color: #575c60;
+}
+
+@media (max-width: 740px) {
+  .profile { display: block; }
+  .portrait {
+    display: block;
+    width: min(48vw, 190px);
+    margin: 0 auto 22px;
+  }
+  h1, nav { text-align: center; justify-content: center; }
+  h1 { font-size: 2.2rem; }
+  nav { font-size: 1rem; gap: 0 1em; }
+  h2 { font-size: 1.55rem; }
+  section { margin-top: 2rem; }
+  .section-heading a { font-size: .9rem; }
+}
