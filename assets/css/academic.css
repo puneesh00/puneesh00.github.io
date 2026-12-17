@@ -38,7 +38,26 @@ h2 {
   align-items: start;
 }
 
+figure {
+  margin: 0;
+}
+
+figcaption {
+  margin-top: 7px;
+  text-align: center;
+  text-wrap: balance;
+  color: #707070;
+  font-size: .83rem;
+  line-height: 1.4;
+  visibility: hidden;
+}
+
+.show-books + figcaption {
+  visibility: visible;
+}
+
 .portrait {
+  display: block;
   position: relative;
   width: 100%;
   aspect-ratio: 2 / 3;
@@ -68,7 +87,7 @@ h2 {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .portrait img:last-child { transition: opacity .7s ease; }
+  .portrait img:last-child { transition: opacity .25s ease; }
 }
 
 nav {
@@ -121,10 +140,9 @@ section {
 
 @media (max-width: 740px) {
   .profile { display: block; }
-  .portrait {
-    display: block;
+  figure {
     width: min(48vw, 190px);
-    margin: 0 auto 22px;
+    margin: 0 auto 14px;
   }
   h1, nav { text-align: center; justify-content: center; }
   h1 { font-size: 2.2rem; }

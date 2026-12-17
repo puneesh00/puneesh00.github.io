@@ -10,16 +10,19 @@
 <body>
   <main>
     <header class="profile">
-      <button class="portrait" type="button" aria-label="Show next portrait of Puneesh Deora" title="Switch photo">
-        <img src="assets/img/puneesh-books.jpg" alt="Puneesh sitting beside a bookshelf">
-        <img src="assets/img/puneesh-forest.jpg" alt="Puneesh in the forest">
-      </button>
+      <figure>
+        <button class="portrait" type="button" aria-label="Switch portrait of Puneesh Deora">
+          <img src="assets/img/puneesh-books.jpg" alt="Puneesh sitting beside a bookshelf">
+          <img src="assets/img/puneesh-forest.jpg" alt="Puneesh in the forest">
+        </button>
+        <figcaption>These are not my books, I don't read fiction :P</figcaption>
+      </figure>
       <div>
         <h1>Puneesh Deora</h1>
         <nav aria-label="Contact and profiles">
           <a href="mailto:deora.puneesh@gmail.com">Email</a>
           <a href="https://scholar.google.co.in/citations?user=cn1wdTUAAAAJ&amp;hl=en">Google Scholar</a>
-          <a href="assets/pdf/cv_new_format-12.pdf">CV</a>
+          <a href="assets/pdf/puneesh-deora-cv.pdf">CV</a>
           <a href="https://github.com/puneesh00">GitHub</a>
         </nav>
         <p>Hi, I'm Puneesh! I am a third-year PhD student at UBC, fortunate to be advised by Prof. <a href="https://sites.google.com/view/cthrampo">Christos Thrampoulidis</a>. I am broadly interested in understanding foundations of deep learning optimization and generalization. More recently, I've been working on empirics and theory of phenomena fundamental to LLMs.</p>
@@ -69,14 +72,18 @@
   </main>
   <script>
     const portrait = document.querySelector('.portrait');
-    const switchPhoto = () => portrait.classList.toggle('show-books');
-    let timer;
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      timer = setInterval(switchPhoto, 8000);
-    }
+    let startsWithBooks = Math.random() < 0.5;
+    const showBooks = visible => portrait.classList.toggle('show-books', visible);
+    showBooks(startsWithBooks);
+    portrait.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') showBooks(!startsWithBooks);
+    });
+    portrait.addEventListener('pointerleave', event => {
+      if (event.pointerType === 'mouse') showBooks(startsWithBooks);
+    });
     portrait.addEventListener('click', () => {
-      clearInterval(timer);
-      switchPhoto();
+      startsWithBooks = !portrait.classList.contains('show-books');
+      showBooks(startsWithBooks);
     });
   </script>
 </body>
