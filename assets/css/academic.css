@@ -107,7 +107,7 @@ nav {
 nav > div {
   display: flex;
   flex-wrap: wrap;
-  column-gap: .65em;
+  column-gap: clamp(.3em, 2vw, .65em);
 }
 
 .twitter small {
