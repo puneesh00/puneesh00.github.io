@@ -100,8 +100,9 @@ figcaption {
 nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 1.25em;
-  margin: 12px 0 24px;
+  gap: 6px 1.1em;
+  margin: 20px 0 0;
+  font-size: 14px;
 }
 
 .twitter small {
@@ -132,13 +133,23 @@ section {
   font-size: 14px;
 }
 
+.topic {
+  margin: 28px 0 12px;
+  color: #383c41;
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: normal;
+}
+
 .papers {
+  margin: 0 0 20px;
   padding: 0;
   list-style: none;
 }
 
-.papers li {
-  margin: 22px 0;
+.papers li + li {
+  margin-top: 18px;
 }
 
 .papers a {
@@ -160,7 +171,7 @@ section {
   figcaption { position: static; margin-top: 5px; }
   h1, nav { text-align: center; justify-content: center; }
   h1 { font-size: 2.2rem; }
-  nav { font-size: 1rem; gap: 0 1em; }
+  nav > span:first-child { flex-basis: 100%; }
   h2 { font-size: 1.3rem; }
   section { margin-top: 2rem; }
   .section-heading a { font-size: .9rem; }
