@@ -104,6 +104,11 @@ nav {
   margin: 12px 0 24px;
 }
 
+.twitter small {
+  font-size: 11px;
+  color: #767676;
+}
+
 p {
   font-size: 15.5px;
   margin: 14px 0 0;
