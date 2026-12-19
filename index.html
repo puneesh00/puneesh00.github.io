@@ -5,15 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Puneesh Deora</title>
   <meta name="description" content="Puneesh Deora, PhD student at UBC studying optimization and generalization in deep learning.">
-  <link rel="stylesheet" href="assets/css/academic.css?v=9">
+  <link rel="stylesheet" href="assets/css/academic.css?v=10">
 </head>
 <body>
   <main>
     <header class="profile">
       <figure>
         <button class="portrait" type="button" aria-label="Switch portrait of Puneesh Deora">
-          <img src="assets/img/puneesh-books.jpg" alt="Puneesh sitting beside a bookshelf">
+          <img class="books" src="assets/img/puneesh-books.jpg" alt="Puneesh sitting beside a bookshelf" aria-hidden="true">
           <img src="assets/img/puneesh-forest.jpg" alt="Puneesh in the forest">
+          <img src="assets/img/puneesh-beach.jpg" alt="Puneesh standing on the beach" aria-hidden="true">
         </button>
         <figcaption>These are not my books, I don't read fiction :P I just like the culture in the picture.</figcaption>
       </figure>
@@ -82,19 +83,23 @@
   </main>
   <script>
     const portrait = document.querySelector('.portrait');
-    let startsWithBooks = Math.random() < 0.5;
-    const showBooks = visible => portrait.classList.toggle('show-books', visible);
-    showBooks(startsWithBooks);
+    const photos = portrait.querySelectorAll('img');
+    let current = Math.floor(Math.random() * photos.length);
+
+    function showPhoto() {
+      photos.forEach((photo, index) => photo.setAttribute('aria-hidden', index !== current));
+    }
+
+    function nextPhoto() {
+      current = (current + 1) % photos.length;
+      showPhoto();
+    }
+
+    showPhoto();
     portrait.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse') showBooks(!startsWithBooks);
+      if (event.pointerType === 'mouse') nextPhoto();
     });
-    portrait.addEventListener('pointerleave', event => {
-      if (event.pointerType === 'mouse') showBooks(startsWithBooks);
-    });
-    portrait.addEventListener('click', () => {
-      startsWithBooks = !portrait.classList.contains('show-books');
-      showBooks(startsWithBooks);
-    });
+    portrait.addEventListener('click', nextPhoto);
   </script>
 </body>
 </html>
